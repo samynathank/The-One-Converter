@@ -1,0 +1,132 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="The_One_Converter.MainPage"
+             Title="File Converter"
+             BackgroundColor="#f4f6fb">
+    <ContentPage.Resources>
+        <Style x:Key="CardFrame" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="HasShadow" Value="True"/>
+            <Setter Property="Margin" Value="0,10"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#3b82f6"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="MinimumHeightRequest" Value="44"/>
+        </Style>
+        <Style x:Key="HeaderLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#1e293b"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="SubLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#64748b"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid Padding="24">
+        <VerticalStackLayout Spacing="22">
+            <!-- Title -->
+            <Label Text="The One Converter"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#2563eb"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,12"/>
+
+            <!-- File Upload Section -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="1. Choose a file to convert"
+                           Style="{StaticResource HeaderLabel}"/>
+                    <Button x:Name="ChooseFileButton"
+                            Style="{StaticResource PrimaryButton}"
+                            Text="Choose File"
+                            Clicked="OnFileUploadClicked"/>
+                    <Label x:Name="SelectedFileLabel"
+                           Style="{StaticResource SubLabel}"/>
+                    <Label x:Name="DetectedFormatLabel"
+                           Style="{StaticResource SubLabel}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Output Format Section -->
+            <Frame x:Name="OutputFormatFrame"
+                   Style="{StaticResource CardFrame}"
+                   IsVisible="False">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="2. Select output format"
+                           Style="{StaticResource HeaderLabel}"/>
+                    <Frame BackgroundColor="#f1f5f9"
+                           Padding="10"
+                           CornerRadius="8">
+                        <Picker x:Name="OutputFormatPicker"
+                                Title="Convert to..."
+                                TextColor="#1e293b"
+                                FontSize="16">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Word</x:String>
+                                    <x:String>PDF</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Convert Button -->
+            <Button x:Name="ConvertButton"
+                    Text="Convert"
+                    Clicked="OnConvertButtonClicked"
+                    IsEnabled="False"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,10"/>
+
+            <!-- Save Location Info -->
+            <Frame x:Name="SaveLocationFrame"
+                   Style="{StaticResource CardFrame}"
+                   IsVisible="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="File will be saved to:"
+                           Style="{StaticResource HeaderLabel}"/>
+                    <Label x:Name="SaveLocationLabel"
+                           TextColor="#2563eb"
+                           FontSize="14"/>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay"
+              IsVisible="False"
+              BackgroundColor="#80000000">
+            <Frame CornerRadius="14"
+                   BackgroundColor="White"
+                   WidthRequest="220"
+                   HasShadow="True">
+                <VerticalStackLayout HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Spacing="16"
+                                     Padding="24">
+                    <ActivityIndicator IsRunning="True"
+                                       Color="#3b82f6"
+                                       HeightRequest="48"
+                                       WidthRequest="48"/>
+                    <Label Text="Converting..."
+                           TextColor="#1e293b"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>
